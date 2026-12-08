@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PanelX 3D – Web Hosting Control Panel Concept</title>
+<meta name="claude:search" content="A 3D-effect landing page concept for a web hosting control panel, inspired by DirectAdmin’s content, with WhatsApp and phone call buttons, a client registration form, and separate pages for features, pricing, demo, what’s new, extras (plugin catalog), resources and contact. It has a tilting 3D dashboard, a rotating cube, flip cards, parallax layers and animated counters. Also known as a hosting panel homepage or SaaS landing page.">
+<style>
+:root{--bg:#f4f6fb;--fg:#0f172a;--mut:#475569;--card:#ffffff;--line:#dbe2ef;--a:#2563eb;--b:#7c3aed;--glow:rgba(37,99,235,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--fg:#e8edf8;--mut:#94a3b8;--card:#0f1629;--line:#1e2a47;--a:#4f8cff;--b:#a78bfa;--glow:rgba(79,140,255,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b16;--fg:#e8edf8;--mut:#94a3b8;--card:#0f1629;--line:#1e2a47;--a:#4f8cff;--b:#a78bfa;--glow:rgba(79,140,255,.3);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav b{font-size:1.2rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:.92rem}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff!important;font-weight:600;text-decoration:none;box-shadow:0 10px 30px var(--glow),0 4px 0 rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-3px) translateZ(0)}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 12px var(--glow)}
+section{padding:80px 5vw;max-width:1200px;margin:auto}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;margin:0 0 18px}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 10px;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:620px;margin:0 auto 40px}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;min-height:86vh}
+.hero p{color:var(--mut);font-size:1.1rem;max-width:480px}
+.stage{perspective:1400px;position:relative;height:440px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .12s ease-out}
+.dash{position:absolute;left:6%;top:10%;width:88%;height:78%;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px var(--glow),0 0 0 1px var(--line);transform:translateZ(0);padding:16px;transform-style:preserve-3d}
+.dash .bar{display:flex;gap:6px;margin-bottom:14px}.dash .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dash .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:translateZ(30px)}
+.dash .m{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.dash .m small{color:var(--mut);font-size:.7rem}.dash .m strong{display:block;font-size:1.15rem}
+.chart{margin-top:12px;height:120px;display:flex;align-items:flex-end;gap:6px;transform:translateZ(50px)}
+.chart i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--a),var(--b));animation:grow 1.4s ease-out both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.float{position:absolute;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px var(--glow);font-size:.82rem;font-weight:600;animation:bob 4s ease-in-out infinite}
+.f1{right:0;top:2%;transform:translateZ(120px)}.f2{left:0;bottom:6%;transform:translateZ(150px);animation-delay:-2s}
+@keyframes bob{50%{margin-top:-12px}}
+/* cube */
+.cubewrap{perspective:900px;display:flex;justify-content:center;margin:20px 0 10px}
+.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;border:1px solid var(--a);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(4px);font-size:.85rem;color:var(--a)}
+.cube div:nth-child(1){transform:translateZ(60px)}.cube div:nth-child(2){transform:rotateY(180deg) translateZ(60px)}
+.cube div:nth-child(3){transform:rotateY(90deg) translateZ(60px)}.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(60px)}
+.cube div:nth-child(5){transform:rotateX(90deg) translateZ(60px)}.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(60px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+/* tilt cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;perspective:1200px}
+.tilt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s;position:relative;overflow:hidden}
+.tilt:hover{box-shadow:0 30px 60px var(--glow)}
+.tilt .ic{font-size:2rem;transform:translateZ(50px);display:inline-block}
+.tilt h3{margin:10px 0 6px;transform:translateZ(35px)}.tilt p{margin:0;color:var(--mut);font-size:.92rem;transform:translateZ(20px)}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 55%);pointer-events:none}
+/* flip */
+.flip{height:190px;perspective:1000px}
+.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.flip:hover>div,.flip:focus-within>div{transform:rotateY(180deg)}
+.flip .fr,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.fr{background:var(--card)}.bk{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;transform:rotateY(180deg)}
+.fr h3,.bk h3{margin:0 0 6px}.bk p{margin:0;font-size:.9rem}
+/* layers */
+.layers{perspective:1200px;height:340px;display:grid;place-items:center}
+.stack{position:relative;width:min(420px,80vw);height:260px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-30deg);transition:transform .4s}
+.layers:hover .stack{transform:rotateX(50deg) rotateZ(-18deg)}
+.stack div{position:absolute;inset:0;border-radius:16px;border:1px solid var(--a);display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--card) 82%,transparent);transition:transform .4s;color:var(--fg)}
+.stack div:nth-child(1){transform:translateZ(0)}.stack div:nth-child(2){transform:translateZ(50px)}.stack div:nth-child(3){transform:translateZ(100px)}
+.layers:hover .stack div:nth-child(2){transform:translateZ(80px)}.layers:hover .stack div:nth-child(3){transform:translateZ(160px)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
+.stats b{display:block;font-size:2.6rem}.stats span{color:var(--mut)}
+/* reveal */
+.rv{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+footer{text-align:center;color:var(--mut);padding:40px 5vw 60px;border-top:1px solid var(--line);font-size:.85rem}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--fg);font-size:1.3rem;cursor:pointer}
+#menu{display:flex;align-items:center}
+.plans .tilt ul{list-style:none;padding:0;margin:14px 0 18px;transform:translateZ(20px)}.plans .tilt li{padding:6px 0;color:var(--mut);font-size:.92rem;border-bottom:1px dashed var(--line)}.plans .tilt li::before{content:"✓ ";color:var(--a);font-weight:700}
+.plans .tilt.pro{border-color:var(--a);box-shadow:0 30px 70px var(--glow)}.badge{position:absolute;top:14px;right:14px;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:99px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;transform:translateZ(60px)}
+.plans .btn{display:block;text-align:center;transform:translateZ(40px)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;max-width:760px;margin-left:auto;margin-right:auto}summary{cursor:pointer;font-weight:600;min-height:28px}details p{color:var(--mut);margin:10px 0 0}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 5vw calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);gap:10px}.mbar .btn{flex:1;text-align:center;padding:12px 8px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:auto}.stage{height:360px}section{padding:56px 5vw}.burger{display:block}#menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:6px 5vw 16px;background:var(--bg);border-bottom:1px solid var(--line);transform:perspective(600px) rotateX(-90deg);transform-origin:top;opacity:0;pointer-events:none;transition:transform .35s,opacity .35s}#menu.open{transform:none;opacity:1;pointer-events:auto}#menu a{margin:0!important;padding:14px 0!important;border-bottom:1px solid var(--line)}#menu a.btn{margin-top:12px!important;text-align:center;border:0;border-radius:12px}.mbar{display:flex}body{padding-bottom:76px}.btn{min-height:44px}}
+.th{background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--fg);cursor:pointer;margin-left:14px;font-size:1.1rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.5);animation:pulse 2s infinite;text-decoration:none;font-size:1.7rem}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;perspective:1000px}.modal.open{opacity:1;pointer-events:auto}
+.mbox{width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transform:rotateX(-25deg) translateY(30px) scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.modal.open .mbox{transform:none}
+.fm label{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 4px}.fm input,.fm select,.fm textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}.fm .btn{width:100%;margin-top:16px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;perspective:1200px}.ct .btn{display:block;text-align:center;margin-top:12px}.wab{background:#25d366;box-shadow:0 10px 30px rgba(37,211,102,.35),0 4px 0 rgba(0,0,0,.25)}
+.vp{display:inline-block;font-size:.75rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);margin-bottom:14px}
+@media(max-width:820px){.wa{display:none}.ct{grid-template-columns:1fr}#menu .th{margin:10px 0 0;width:100%}.mbar .btn{font-size:.85rem}}
+.pgh{display:none!important}.pgin{animation:pgin .75s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left center}
+@keyframes pgin{from{opacity:0;transform:perspective(1200px) rotateY(-20deg) translateZ(-140px) translateX(-30px)}}
+#menu a.on:not(.btn){color:var(--fg);font-weight:600;text-shadow:0 0 18px var(--glow)}
+a.tilt{color:inherit;text-decoration:none;display:block}a.tilt:hover h3{color:var(--a)}
+.tl{max-width:720px;margin:auto;border-left:2px solid var(--line);padding-left:26px}.tl>div{position:relative;margin-bottom:26px}.tl>div::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 5px var(--glow)}.tl h3{margin:0 0 4px}.tl p{margin:0;color:var(--mut)}
+[hidden]{display:none!important}
+@media(min-width:821px){#menu a:not(.btn){margin-left:16px;font-size:.88rem}}
+.ph{display:none;padding:64px 5vw 48px;background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;position:relative;overflow:hidden;perspective:800px}.pi{max-width:1200px;margin:auto;position:relative}.ph h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 8px}.ph .bc{opacity:.8;font-size:.9rem}.ph p{margin:12px 0 0;max-width:640px;opacity:.92}
+.ph::before,.ph::after{content:"";position:absolute;width:200px;height:200px;border:2px solid rgba(255,255,255,.28);border-radius:28px;right:8%;top:-30px;animation:spin 18s linear infinite;transform-style:preserve-3d}.ph::after{width:110px;height:110px;right:26%;top:70px;animation-duration:12s}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto}.tabs button{background:none;border:0;color:var(--mut);padding:14px 18px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}.tabs button.on{color:var(--a);border-color:var(--a)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.tools input{flex:1 1 240px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font:inherit;font-size:.85rem;min-height:38px}.chips button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px;perspective:1400px}
+.pc{padding:0}.pc:hover{transform:translateY(-6px) rotateX(3deg)}.pc .top{display:flex;gap:16px;padding:22px 22px 14px}.pc .lg{flex:0 0 72px;height:72px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 14px 30px var(--glow)}
+.pc h3{margin:0}.pc .by{color:var(--mut);font-size:.8rem;margin:2px 0 8px}.pc .ds{font-size:.88rem;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pc.open .ds{-webkit-line-clamp:unset}.pc .rm{background:none;border:0;color:var(--a);font:inherit;font-weight:600;font-size:.85rem;padding:6px 0;cursor:pointer}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid var(--line)}.st{color:#eab308;letter-spacing:2px}.pc .en{background:none;border:1px solid var(--line);border-radius:10px;color:var(--a);cursor:pointer;font:inherit;font-weight:600;padding:8px 14px;min-height:40px}
+.pf{text-align:left;max-width:1200px;margin:auto}.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}.fg h4{margin:0 0 10px;color:var(--fg)}.fg a{display:block;color:var(--mut);text-decoration:none;padding:4px 0}.fg a:hover{color:var(--a)}
+@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.pc .lg{flex-basis:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><a href="#home" style="margin:0"><b>PanelX 3D</b></a><button class="burger" id="bt" aria-label="Menu" aria-expanded="false">☰</button><div id="menu"><a href="#home" data-pg="home">Home</a><a href="#features" data-pg="features">Features</a><a href="#pricing" data-pg="pricing">Pricing</a><a href="#demo" data-pg="demo">Demo</a><a href="#news" data-pg="news">What’s new</a><a href="#resources" data-pg="resources">Resources</a><a href="#extras" data-pg="extras">Extras</a><a href="#contact" data-pg="contact">Contact</a><button class="th" id="tg" aria-label="Toggle theme">◐</button><a class="btn" href="#" data-open="rm" style="margin-left:14px;padding:8px 18px">Client area</a></div></nav>
+
+<div class="ph" id="ph"></div>
+<section class="hero">
+  <div>
+    <h1>Your server, <span class="grad">in a new dimension.</span></h1>
+    <p>A fast, stable and easy hosting control panel with a three-level design: Administrator, Reseller and User, all under one login.</p>
+    <p style="margin-bottom:26px">Move your mouse over the dashboard to feel the depth.</p>
+    <a class="btn" href="#demo">Try the demo</a>
+  </div>
+  <div class="stage" id="stage">
+    <div class="scene" id="scene">
+      <div class="dash">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="row">
+          <div class="m"><small>CPU</small><strong>12%</strong></div>
+          <div class="m"><small>Memory</small><strong>1.4 GB</strong></div>
+          <div class="m"><small>Domains</small><strong>248</strong></div>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="float f1">🔒 Automatic SSL</div>
+      <div class="float f2">⚡ HTTP/2 enabled</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h2 class="rv">Why choose us? Five reasons</h2>
+  <p class="sub rv">Hover over a card — it tilts in 3D and follows your cursor.</p>
+  <div class="grid">
+    <div class="tilt rv"><span class="ic">🎯</span><h3>Ease of use</h3><p>Clean interface for beginners and advanced users alike. Skins switch with one click.</p></div>
+    <div class="tilt rv"><span class="ic">🚀</span><h3>Speed</h3><p>Uses minimal system resources, ideal from low-end VPS to loaded dedicated servers.</p></div>
+    <div class="tilt rv"><span class="ic">🛡️</span><h3>Stability</h3><p>Recovers automatically from crashes and notifies the administrator.</p></div>
+    <div class="tilt rv"><span class="ic">💬</span><h3>Support</h3><p>Quality support that gets you the answers you need.</p></div>
+    <div class="tilt rv"><span class="ic">💎</span><h3>Price</h3><p>Flexible licensing for every kind of hosting company.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">A cube of technologies</h2>
+  <p class="sub rv">Pure CSS <code>transform-style: preserve-3d</code>, no library needed.</p>
+  <div class="cubewrap"><div class="cube"><div>PHP</div><div>SSL</div><div>DNS</div><div>Mail</div><div>FTP</div><div>API</div></div></div>
+</section>
+
+<section id="flip">
+  <h2 class="rv">Flip to explore</h2>
+  <p class="sub rv">Hover or tap-focus a card to flip it.</p>
+  <div class="grid">
+    <div class="flip rv" tabindex="0"><div><div class="fr"><h3>Cutting-edge tech</h3></div><div class="bk"><p>Stays in step with today’s most sophisticated hosting solutions.</p></div></div></div>
+    <div class="flip rv" tabindex="0"><div><div class="fr"><h3>Multilingual</h3></div><div class="bk"><p>10+ languages out of the box with standard translation tools.</p></div></div></div>
+    <div class="flip rv" tabindex="0"><div><div class="fr"><h3>Personal theme</h3></div><div class="bk"><p>Build your own skin so your hosting brand stands out.</p></div></div></div>
+    <div class="flip rv" tabindex="0"><div><div class="fr"><h3>Live demo</h3></div><div class="bk"><p>Try User, Reseller and Admin access first-hand.</p></div></div></div>
+  </div>
+</section>
+
+<section id="layers">
+  <h2 class="rv">Three access levels, three layers</h2>
+  <p class="sub rv">Hover to explode the layers apart.</p>
+  <div class="layers"><div class="stack"><div>User</div><div>Reseller</div><div>Administrator</div></div></div>
+</section>
+
+<section>
+  <div class="stats rv">
+    <div><b class="grad" data-n="130">0</b><span>Countries</span></div>
+    <div><b class="grad" data-n="1400">0</b><span>New features since 2003</span></div>
+    <div><b class="grad" data-n="24">0</b><span>Support hours / week ×</span></div>
+  </div>
+</section>
+
+<section id="plans">
+  <h2 class="rv">Licenses for every hosting company</h2>
+  <p class="sub rv">Choose Personal, Lite or Standard. Tap or hover a plan to tilt it.</p>
+  <div class="grid plans">
+    <div class="tilt rv"><h3>Personal</h3><p>For individuals and small projects.</p><ul><li>Single-server setup</li><li>Admin, Reseller and User levels</li><li>Automatic SSL</li></ul><a class="btn" href="#cta">Select</a></div>
+    <div class="tilt rv pro"><span class="badge">POPULAR</span><h3>Lite</h3><p>For growing hosting businesses.</p><ul><li>Everything in Personal</li><li>Custom skins</li><li>Priority support</li></ul><a class="btn" href="#cta">Select</a></div>
+    <div class="tilt rv"><h3>Standard</h3><p>For established hosting companies.</p><ul><li>Everything in Lite</li><li>Full feature set</li><li>Flexible licensing</li></ul><a class="btn" href="#cta">Select</a></div>
+  </div>
+</section>
+
+<section id="more">
+  <h2 class="rv">Everything included</h2>
+  <p class="sub rv">Built for hosting companies, resellers and users, on desktop and phone.</p>
+  <div class="grid">
+    <div class="tilt rv"><span class="ic">🔐</span><h3>Automatic SSL</h3><p>Certificates handled for you.</p></div>
+    <div class="tilt rv"><span class="ic">⚡</span><h3>HTTP/2</h3><p>Faster page delivery.</p></div>
+    <div class="tilt rv"><span class="ic">🌙</span><h3>Dark mode</h3><p>Easier on the eyes at night.</p></div>
+    <div class="tilt rv"><span class="ic">🧩</span><h3>Pro Pack</h3><p>Extra advanced features.</p></div>
+    <div class="tilt rv"><span class="ic">♻️</span><h3>Auto recovery</h3><p>Restarts after crashes, alerts the admin.</p></div>
+    <div class="tilt rv"><span class="ic">🌐</span><h3>10+ languages</h3><p>Translations ready out of the box.</p></div>
+    <div class="tilt rv"><span class="ic">🎨</span><h3>Custom skins</h3><p>Switch layouts in one click.</p></div>
+    <div class="tilt rv"><span class="ic">👥</span><h3>3-level design</h3><p>Admin, Reseller and User in one login.</p></div>
+  </div>
+</section>
+
+<section id="demo" style="text-align:center">
+  <h2 class="rv">Try the demo</h2>
+  <p class="sub rv">Pick an access level and ask our team for demo access on WhatsApp, or open the official demo.</p>
+  <div class="grid" style="max-width:760px;margin:auto">
+    <div class="tilt rv"><span class="ic">👤</span><h3>User</h3><a class="btn wab" href="#contact" data-wa="Hello, I would like a User-level demo.">Request on WhatsApp</a></div>
+    <div class="tilt rv"><span class="ic">👔</span><h3>Reseller</h3><a class="btn wab" href="#contact" data-wa="Hello, I would like a Reseller-level demo.">Request on WhatsApp</a></div>
+    <div class="tilt rv"><span class="ic">🛠️</span><h3>Admin</h3><a class="btn wab" href="#contact" data-wa="Hello, I would like an Admin-level demo.">Request on WhatsApp</a></div>
+  </div>
+  <p style="margin-top:24px"><a href="https://www.directadmin.com/demo.php" target="_blank" rel="noopener" style="color:var(--a)">Open the official DirectAdmin demo ↗</a></p>
+</section>
+
+<section id="extras">
+  <div class="tabs" id="xt"><button class="on" data-t="pl">Plugins</button><button data-t="co">Consulting</button><button data-t="isv">ISV Partners</button><button data-t="lg">Logos</button></div>
+  <div id="x-pl"><h2 style="text-align:left">Popular plugins</h2>
+    <div class="tools"><input id="xs" type="search" placeholder="Search plugins…" aria-label="Search plugins"><div class="chips" id="xc"></div></div>
+    <p id="xn" style="color:var(--mut);margin:14px 0 20px"></p><div class="pgrid" id="pg"></div>
+    <p style="color:var(--mut);margin-top:26px">More plugins are listed on the <a href="https://forum.directadmin.com/" target="_blank" rel="noopener" style="color:var(--a)">DirectAdmin forum ↗</a></p></div>
+  <div id="x-co" hidden><div class="tilt"><h3>Consulting</h3><p>Get expert help with installation, migration and tuning. See the current list on the official Extras page.</p><a class="btn" style="margin-top:16px" href="https://www.directadmin.com/extras-plugins.php" target="_blank" rel="noopener">Open official page ↗</a></div></div>
+  <div id="x-isv" hidden><div class="tilt"><h3>ISV partners</h3><p>Independent software vendors that integrate with DirectAdmin. See the current list on the official Extras page.</p><a class="btn" style="margin-top:16px" href="https://www.directadmin.com/extras-plugins.php" target="_blank" rel="noopener">Open official page ↗</a></div></div>
+  <div id="x-lg" hidden><div class="tilt"><h3>Logos</h3><p>Official logos for your website and marketing are available on the official Extras page.</p><a class="btn" style="margin-top:16px" href="https://www.directadmin.com/extras-plugins.php" target="_blank" rel="noopener">Open official page ↗</a></div></div>
+</section>
+
+<section id="news">
+  <h2 class="rv">What’s new</h2>
+  <p class="sub rv">Highlights of the latest release.</p>
+  <div class="tl">
+    <div class="rv"><h3>Version 1.716</h3><p>Current release shown on the DirectAdmin site when this page was made. <a href="https://docs.directadmin.com/changelog/version-1.716.html" target="_blank" rel="noopener" style="color:var(--a)">Read the changelog ↗</a></p></div>
+    <div class="rv"><h3>Automatic SSL and HTTP/2</h3><p>Secure and faster sites out of the box.</p></div>
+    <div class="rv"><h3>Refreshed layout</h3><p>A new look for the control panel interface.</p></div>
+    <div class="rv"><h3>New Pro Pack features</h3><p>Extra tools for advanced hosting needs.</p></div>
+    <div class="rv"><h3>Evolution dark mode</h3><p>Night owls can browse with less eye strain.</p></div>
+  </div>
+  <p style="text-align:center;margin-top:30px"><a class="btn" href="https://www.directadmin.com/whats_new.php" target="_blank" rel="noopener">See everything new ↗</a></p>
+</section>
+
+<section id="links">
+  <h2 class="rv">Resources and support</h2>
+  <p class="sub rv">Official DirectAdmin pages open in a new tab.</p>
+  <div class="grid">
+    <a class="tilt rv" href="https://help.directadmin.com/" target="_blank" rel="noopener"><span class="ic">📚</span><h3>Knowledge base</h3><p>Guides and answers.</p></a>
+    <a class="tilt rv" href="https://forum.directadmin.com/" target="_blank" rel="noopener"><span class="ic">🗣️</span><h3>Forum</h3><p>Ask the community.</p></a>
+    <a class="tilt rv" href="https://www.directadmin.com/extras-plugins.php" target="_blank" rel="noopener"><span class="ic">🧩</span><h3>Extras and plugins</h3><p>Extend the panel.</p></a>
+    <a class="tilt rv" href="https://www.directadmin.com/install.php" target="_blank" rel="noopener"><span class="ic">📋</span><h3>Requirements</h3><p>Check your system first.</p></a>
+    <a class="tilt rv" href="https://www.directadmin.com/skin_basics.php" target="_blank" rel="noopener"><span class="ic">🎨</span><h3>Personal theme</h3><p>Write your own skin.</p></a>
+    <a class="tilt rv" href="https://translate.directadmin.com/" target="_blank" rel="noopener"><span class="ic">🌐</span><h3>Translations</h3><p>10+ languages.</p></a>
+    <a class="tilt rv" href="https://www.directadmin.com/technologies.php" target="_blank" rel="noopener"><span class="ic">⚙️</span><h3>Technologies</h3><p>Supported stack.</p></a>
+    <a class="tilt rv" href="https://www.directadmin.com/policies.php" target="_blank" rel="noopener"><span class="ic">📜</span><h3>Policies</h3><p>Terms and policies.</p></a>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="rv">Frequently asked questions</h2>
+  <p class="sub rv">Quick answers before you order.</p>
+  <details class="rv"><summary>Do I need a license to build a skin?</summary><p>No. A custom layout (skin) can be written without a DirectAdmin license.</p></details>
+  <details class="rv"><summary>Can I try it first?</summary><p>Yes. A demo gives access to the User, Reseller and Admin classes.</p></details>
+  <details class="rv"><summary>Will it run on a small VPS?</summary><p>Yes. It uses minimal system resources, so it suits low-end VPS units too.</p></details>
+</section>
+
+<section id="contact">
+  <h2 class="rv">Talk to us now</h2>
+  <p class="sub rv">Chat on WhatsApp or call directly. Same on desktop and phone.</p>
+  <div class="ct">
+    <div class="tilt rv"><h3>Quick contact</h3><p>Fastest way to reach our team.</p>
+      <a class="btn wab" href="#" data-wa="Hello, I need help with the hosting control panel.">💬 Chat on WhatsApp</a>
+      <a class="btn" href="#" data-call>📞 Call now</a></div>
+    <div class="tilt rv fm"><h3>Send an enquiry</h3>
+      <label>Topic</label><select id="ct"><option>Pricing</option><option>Demo</option><option>Support</option><option>Other</option></select>
+      <label>Your name</label><input id="cn" autocomplete="name">
+      <label>Message</label><textarea id="cm" rows="3"></textarea>
+      <button class="btn wab" id="cb">Send via WhatsApp</button></div>
+  </div>
+</section>
+
+<section id="cta" style="text-align:center">
+  <h2 class="rv">Let’s take your server to the next level</h2>
+  <p class="sub rv">This is a design concept page that shows advanced 3D effects.</p>
+  <a class="btn" href="#cta">Order now</a>
+</section>
+<a class="wa" href="#" data-wa="Hello, I need help with the hosting control panel." aria-label="WhatsApp">💬</a>
+<div class="modal" id="rm"><div class="mbox"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Client area</h3><button class="th x" style="margin:0" aria-label="Close">✕</button></div><p style="color:var(--mut);font-size:.9rem">Register your client account. Your details open as a WhatsApp message to our team.</p><div class="fm"><label>Full name</label><input id="rn" autocomplete="name"><label>Email</label><input id="re" type="email" autocomplete="email"><label>Country</label><select id="rc"></select><label>State or province</label><input id="rs"><button class="btn wab" id="rb">Register via WhatsApp</button></div></div></div>
+<div class="mbar"><a class="btn" href="#" data-call>📞 Call</a><a class="btn wab" href="#" data-wa="Hello, I need help with the hosting control panel.">💬 WhatsApp</a><a class="btn" href="#plans">Plans</a></div>
+<footer class="pf"><div class="fg"><div><h4>PanelX 3D</h4><p style="margin:0">A fast, stable and easy hosting control panel experience for Admin, Reseller and User.</p></div><div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#demo">Demo</a><a href="#news">What’s new</a></div><div><h4>Explore</h4><a href="#extras">Extras</a><a href="#resources">Resources</a><a href="#contact">Contact</a></div><div><h4>Official</h4><a href="https://help.directadmin.com/" target="_blank" rel="noopener">Knowledge base</a><a href="https://forum.directadmin.com/" target="_blank" rel="noopener">Forum</a><a href="https://www.directadmin.com/policies.php" target="_blank" rel="noopener">Policies</a></div></div>PanelX 3D is an independent design concept. DirectAdmin is a trademark of its owner.</footer>
+
+<script>
+(function(){
+  var ch=document.getElementById('chart');
+  [40,65,50,80,60,95,70,88,55,100].forEach(function(h,i){var b=document.createElement('i');b.style.height=h+'%';b.style.animationDelay=(i*0.08)+'s';ch.appendChild(b)});
+  var st=document.getElementById('stage'),sc=document.getElementById('scene');
+  st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform='rotateY('+(x*28)+'deg) rotateX('+(-y*22)+'deg)'});
+  st.addEventListener('mouseleave',function(){sc.style.transform='rotateY(-14deg) rotateX(8deg)'});
+  sc.style.transform='rotateY(-14deg) rotateX(8deg)';
+  function pt(el,t,k){var r=el.getBoundingClientRect();return [(t.clientX-r.left)/r.width-.5,(t.clientY-r.top)/r.height-.5]}
+  st.addEventListener('touchmove',function(e){var p=pt(st,e.touches[0]);sc.style.transform='rotateY('+(p[0]*28)+'deg) rotateX('+(-p[1]*22)+'deg)'},{passive:true});
+  var gy=false;st.addEventListener('touchstart',function(){if(gy)return;gy=true;var D=window.DeviceOrientationEvent;function on(){addEventListener('deviceorientation',function(e){if(e.gamma==null)return;var g=Math.max(-25,Math.min(25,e.gamma*.8)),b=Math.max(-20,Math.min(20,(e.beta-50)*-.5));sc.style.transform='rotateY('+g+'deg) rotateX('+b+'deg)'})}
+    try{if(D&&D.requestPermission){D.requestPermission().then(function(s){if(s==='granted')on()}).catch(function(){})}else if(D){on()}}catch(x){}},{passive:true});
+  document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('touchmove',function(e){var p=pt(c,e.touches[0]);c.style.transform='rotateY('+(p[0]*18)+'deg) rotateX('+(-p[1]*18)+'deg)'},{passive:true});c.addEventListener('touchend',function(){c.style.transform=''})});
+  document.querySelectorAll('.tilt').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform='rotateY('+((x-.5)*22)+'deg) rotateX('+((.5-y)*22)+'deg) translateZ(14px)';c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+    c.addEventListener('mouseleave',function(){c.style.transform=''});
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');
+    en.target.querySelectorAll&&en.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(en.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%5)*0.08+'s';io.observe(el)});
+  function count(el){var n=+el.dataset.n,t=0,s=n/60;var id=setInterval(function(){t+=s;if(t>=n){t=n;clearInterval(id)}el.textContent=Math.round(t)+(n>100?'+':'')},20)}
+  var bt=document.getElementById('bt'),mn=document.getElementById('menu');
+  bt.addEventListener('click',function(){var o=mn.classList.toggle('open');bt.setAttribute('aria-expanded',o);bt.textContent=o?'✕':'☰'});
+  mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');bt.textContent='☰';bt.setAttribute('aria-expanded','false')})});
+  /* Extras: searchable plugin catalog */
+  var XP=[['Blesta','Phillips Data, Inc.','Client management, billing and support software that automates ordering and provisioning for hosting providers.',5,'Billing'],['Skin Selector','Alex (zEitEr)','Lets users switch between panel skins from a standard collection or a reseller’s private one.',4,'Tools'],['AI Website Builder','B1.lt, UAB','Professional AI website builder for creating a site, landing page or online store.',5,'Apps'],['Installatron','Installatron LLC','One-click installs of hundreds of website apps, with backups and updates managed for you.',5,'Apps'],['Acronis Backup','Acronis International GmbH','Cyber protection and backup that providers can bundle as add-ons for their customers.',5,'Backup'],['Softaculous','Softaculous Ltd.','One-click installer for hundreds of apps, covering the lifecycle from install to backup and update.',5,'Apps'],['cPGuard','OpsShield Solutions','Security suite with malware scanner, web application firewall, IP reputation checks and brute-force protection.',5,'Security'],['WISECP','WISECP LLC','Automated platform for the hosting industry and digital services, fully compatible with DirectAdmin.',5,'Billing'],['MagicSpam','mThreat Technologies Inc.','Email threat and spam protection for inbound and outbound mail, as a drop-in plugin.',5,'Email'],['CrossBox','ION d.o.o.','Communication suite with webmail, chat, calls and file storage, plus cluster mail for hosting providers.',5,'Email'],['E-Mail Level Plugin','JBMC-Software','Lets mailbox owners log in to see disk usage, change passwords and set vacation messages.',4,'Email'],['gDNS Transfer Server','Admin-Ahead Server Technologies','DNS clustering that works across control panels, with DNSSEC security.',5,'Tools'],['Fleio','FLEIO SRL','Billing and control panel for OpenStack clouds, with domains, hosting accounts and support tickets.',5,'Billing'],['(D)DoS Deflate Interface','Admin-Ahead Server Technologies','A GUI plugin that blocks IP addresses over a connection threshold, with country and port rules.',5,'Security']];
+  var pg=document.getElementById('pg'),xs=document.getElementById('xs'),xc=document.getElementById('xc'),xn=document.getElementById('xn'),cat='All';
+  ['All','Security','Billing','Backup','Email','Apps','Tools'].forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';b.onclick=function(){cat=c;xc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});xr()};xc.appendChild(b)});
+  function xr(){var q=xs.value.toLowerCase(),n=0;pg.innerHTML='';
+    XP.forEach(function(p){if((cat!=='All'&&p[4]!==cat)||(p[0]+p[1]+p[2]).toLowerCase().indexOf(q)<0)return;n++;
+      var d=document.createElement('div');d.className='tilt pc';
+      d.innerHTML='<div class="top"><div class="lg">'+p[0].charAt(0)+'</div><div><h3>'+p[0]+'</h3><div class="by">by '+p[1]+'</div><p class="ds">'+p[2]+'</p><button class="rm">Read more</button></div></div><span class="badge">POPULAR</span><div class="ft"><span class="st" role="img" aria-label="'+p[3]+' out of 5 stars">'+'★'.repeat(p[3])+'☆'.repeat(5-p[3])+'</span><button class="en">Enquire</button></div>';
+      var rb=d.querySelector('.rm');rb.onclick=function(){var o=d.classList.toggle('open');rb.textContent=o?'Show less':'Read more'};
+      d.querySelector('.en').onclick=function(){go('Hello, I am interested in the '+p[0]+' plugin for DirectAdmin.')};pg.appendChild(d)});
+    xn.textContent=n?n+' plugin'+(n>1?'s':'')+' found':'No plugins match your search.'}
+  xs.addEventListener('input',xr);xr();
+  document.querySelectorAll('#xt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#xt button').forEach(function(x){x.classList.toggle('on',x===b);document.getElementById('x-'+x.dataset.t).hidden=x!==b})}});
+  /* Multi-page router: each menu item shows its own page */
+  var PG={home:['.hero','#why','.stats','#cta'],features:['.cubewrap','#flip','#more'],pricing:['#plans'],demo:['#layers','#demo'],news:['#news'],resources:['#links','#faq'],extras:['#extras'],contact:['#contact']},
+  AL={plans:'pricing',why:'home',cta:'contact',faq:'resources',flip:'features',layers:'demo',more:'features',tech:'features'},
+  TT={home:'Home',features:'Features',pricing:'Pricing',demo:'Demo',news:'What’s new',resources:'Resources',extras:'Extras',contact:'Contact'},secs=[];
+  Object.keys(PG).forEach(function(k){PG[k].forEach(function(q){var e=document.querySelector(q);if(e){e=e.closest('section');e.dataset.p=k;secs.push(e)}})});
+  function route(){var h=location.hash.slice(1);h=AL[h]||h;if(!PG[h])h='home';
+    secs.forEach(function(s){var on=s.dataset.p===h;s.classList.toggle('pgh',!on);if(on){s.classList.remove('pgin');void s.offsetWidth;s.classList.add('pgin')}});
+    document.querySelectorAll('#menu a[data-pg]').forEach(function(a){a.classList.toggle('on',a.dataset.pg===h)});
+    document.title=TT[h]+' – PanelX 3D';
+    var SB={features:'Everything the panel can do for you.',pricing:'Flexible licences for every hosting company.',demo:'Experience each access level first-hand.',news:'Release highlights and updates.',resources:'Guides, community and official links.',extras:'Plugins, partners and consulting that extend DirectAdmin.',contact:'Talk to our team on WhatsApp, phone or the form.'},ph=document.getElementById('ph');
+    ph.style.display=h==='home'?'none':'block';ph.innerHTML='<div class="pi"><h1>'+TT[h]+'</h1><div class="bc">Home / '+TT[h]+'</div><p>'+(SB[h]||'')+'</p></div>';scrollTo(0,0)}
+  addEventListener('hashchange',route);route();
+  /* CONFIG: replace with your real number, country code first, digits only */
+  var WA='919999999999',PH='+919999999999';
+  function wl(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  function go(t){window.open(wl(t),'_blank','noopener')}
+  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wl(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+  document.querySelectorAll('[data-call]').forEach(function(a){a.href='tel:'+PH});
+  var rm=document.getElementById('rm'),rc=document.getElementById('rc');
+  'India,United States,United Kingdom,Canada,Australia,Germany,France,Netherlands,Singapore,United Arab Emirates,Saudi Arabia,Brazil,South Africa,Nigeria,Indonesia,Malaysia,Sri Lanka,Bangladesh,Nepal,Other'.split(',').forEach(function(c){var o=document.createElement('option');o.textContent=c;rc.appendChild(o)});
+  document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();rm.classList.add('open')})});
+  rm.addEventListener('click',function(e){if(e.target===rm||e.target.classList.contains('x'))rm.classList.remove('open')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')rm.classList.remove('open')});
+  function v(id){return document.getElementById(id).value.trim()}
+  document.getElementById('rb').addEventListener('click',function(){if(!v('rn')||!v('re')||v('re').indexOf('@')<1){alert&&0;document.getElementById(!v('rn')?'rn':'re').focus();return}
+    go('Hello, I want to register a client account.\nName: '+v('rn')+'\nEmail: '+v('re')+'\nCountry: '+v('rc')+'\nState/Province: '+v('rs'));rm.classList.remove('open')});
+  document.getElementById('cb').addEventListener('click',function(){if(!v('cm')){document.getElementById('cm').focus();return}
+    go('Topic: '+v('ct')+'\nName: '+v('cn')+'\n'+v('cm'))});
+  document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark'||r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark'});
+  /* 3D particle sphere background */
+  var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W,H,P=[],N=matchMedia('(max-width:820px)').matches?60:110,ang=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function rs(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
+  for(var i=0;i<N;i++){var th=Math.random()*6.2832,ph=Math.acos(2*Math.random()-1);P.push([Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)])}
+  function draw(){cx.clearRect(0,0,W,H);var col=getComputedStyle(document.documentElement).getPropertyValue('--a').trim()||'#4f8cff',R=Math.min(W,H)*.5,c=Math.cos(ang),s=Math.sin(ang),Q=[];
+    P.forEach(function(p){var x=p[0]*c-p[2]*s,z=p[0]*s+p[2]*c,k=600/(600+z*R);Q.push([W/2+x*R*k,H/2+p[1]*R*k,k])});
+    cx.strokeStyle=col;cx.fillStyle=col;
+    for(var a=0;a<N;a++){cx.globalAlpha=.25+.5*(Q[a][2]-.7);cx.beginPath();cx.arc(Q[a][0],Q[a][1],2*Q[a][2],0,6.2832);cx.fill();
+      for(var b=a+1;b<N;b++){var dx=Q[a][0]-Q[b][0],dy=Q[a][1]-Q[b][1];if(dx*dx+dy*dy<R*R*.04){cx.globalAlpha=.12;cx.beginPath();cx.moveTo(Q[a][0],Q[a][1]);cx.lineTo(Q[b][0],Q[b][1]);cx.stroke()}}}
+    ang+=.003;if(!rm)requestAnimationFrame(draw)}
+  draw();
+})();
+</script>
+</body>
+</html>
